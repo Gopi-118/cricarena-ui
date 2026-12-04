@@ -1,0 +1,257 @@
+
+@if (!isRegistered) {
+  <main class="registration-page">
+    <section class="registration-card" aria-labelledby="registration-title">
+
+      <header class="card-header">
+        <img class="brand-logo" src="cricarena-green-logo.png" alt="CricArena" />
+        <p class="eyebrow">JOIN THE COMMUNITY</p>
+        <h1 id="registration-title">Player Registration</h1>
+        <p class="subtitle">Create a player profile for CricArena.</p>
+      </header>
+
+      <form
+        class="registration-form"
+        [formGroup]="playerForm"
+        (ngSubmit)="onSubmit()"
+      >
+
+        <div class="form-grid">
+
+          <!-- Player Name -->
+          <div class="field" [class.has-error]="hasFieldError('name')">
+            <label for="playerName">
+              Player name <span class="required-indicator" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="playerName"
+              type="text"
+              formControlName="name"
+              placeholder="Enter player name"
+              autocomplete="name"
+              required
+              [attr.aria-invalid]="hasFieldError('name')"
+              [attr.aria-describedby]="hasFieldError('name') ? 'name-error' : null"
+            />
+            @if (fieldErrorMessage('name'); as error) {
+              <p class="field-error" id="name-error">{{ error }}</p>
+            }
+          </div>
+
+          <!-- Gender -->
+          <div class="field" [class.has-error]="hasFieldError('gender')">
+            <label for="gender">
+              Gender <span class="required-indicator" aria-hidden="true">*</span>
+            </label>
+            <select
+              id="gender"
+              formControlName="gender"
+              required
+              [attr.aria-invalid]="hasFieldError('gender')"
+              [attr.aria-describedby]="hasFieldError('gender') ? 'gender-error' : null"
+            >
+              <option [ngValue]="null" disabled>Select gender</option>
+              @for (option of genderOptions; track option.value) {
+                <option [ngValue]="option.value">
+                  {{ option.label }}
+                </option>
+              }
+            </select>
+            @if (fieldErrorMessage('gender'); as error) {
+              <p class="field-error" id="gender-error">{{ error }}</p>
+            }
+          </div>
+
+          <!-- Mobile Number -->
+          <div class="field" [class.has-error]="hasFieldError('mobileNumber')">
+            <label for="mobile">
+              Mobile number <span class="required-indicator" aria-hidden="true">*</span>
+            </label>
+            <div class="phone-input" [class.has-error]="hasFieldError('mobileNumber')">
+              <span>+91</span>
+              <input
+                id="mobile"
+                type="tel"
+                maxlength="10"
+                formControlName="mobileNumber"
+                placeholder="10-digit mobile number"
+                inputmode="numeric"
+                autocomplete="tel-national"
+                required
+                [attr.aria-invalid]="hasFieldError('mobileNumber')"
+                [attr.aria-describedby]="hasFieldError('mobileNumber') ? 'mobile-error' : null"
+              />
+            </div>
+            @if (fieldErrorMessage('mobileNumber'); as error) {
+              <p class="field-error" id="mobile-error">{{ error }}</p>
+            }
+          </div>
+
+          <!-- Profile Image -->
+          <div class="field field-full profile-field">
+            <label for="profileImage">Profile image <span class="optional-label">(optional)</span></label>
+            <input
+              id="profileImage"
+              type="file"
+              accept="image/*"
+              (change)="onFileSelected($event)"
+            />
+            <p>Choose an image to upload.</p>
+          </div>
+
+          <!-- Batting Style -->
+          <div class="field" [class.has-error]="hasFieldError('battingStyle')">
+            <label for="battingStyle">
+              Batting style <span class="required-indicator" aria-hidden="true">*</span>
+            </label>
+            <select
+              id="battingStyle"
+              formControlName="battingStyle"
+              required
+              [attr.aria-invalid]="hasFieldError('battingStyle')"
+              [attr.aria-describedby]="hasFieldError('battingStyle') ? 'battingStyle-error' : null"
+            >
+              <option [ngValue]="null" disabled>Select batting style</option>
+              @for (option of battingStyles; track option.value) {
+                <option [ngValue]="option.value">
+                  {{ option.label }}
+                </option>
+              }
+            </select>
+            @if (fieldErrorMessage('battingStyle'); as error) {
+              <p class="field-error" id="battingStyle-error">{{ error }}</p>
+            }
+          </div>
+
+          <!-- Bowling Style -->
+          <div class="field" [class.has-error]="hasFieldError('bowlingStyle')">
+            <label for="bowlingStyle">
+              Bowling style <span class="required-indicator" aria-hidden="true">*</span>
+            </label>
+            <select
+              id="bowlingStyle"
+              formControlName="bowlingStyle"
+              required
+              [attr.aria-invalid]="hasFieldError('bowlingStyle')"
+              [attr.aria-describedby]="hasFieldError('bowlingStyle') ? 'bowlingStyle-error' : null"
+            >
+              <option [ngValue]="null" disabled>Select bowling style</option>
+              @for (option of bowlingStyles; track option.value) {
+                <option [ngValue]="option.value">
+                  {{ option.label }}
+                </option>
+              }
+            </select>
+            @if (fieldErrorMessage('bowlingStyle'); as error) {
+              <p class="field-error" id="bowlingStyle-error">{{ error }}</p>
+            }
+          </div>
+
+          <!-- Playing Role -->
+          <div class="field" [class.has-error]="hasFieldError('role')">
+            <label for="playingRole">
+              Playing role <span class="required-indicator" aria-hidden="true">*</span>
+            </label>
+            <select
+              id="playingRole"
+              formControlName="role"
+              required
+              [attr.aria-invalid]="hasFieldError('role')"
+              [attr.aria-describedby]="hasFieldError('role') ? 'role-error' : null"
+            >
+              <option [ngValue]="null" disabled>Select playing role</option>
+              @for (option of roles; track option.value) {
+                <option [ngValue]="option.value">
+                  {{ option.label }}
+                </option>
+              }
+            </select>
+            @if (fieldErrorMessage('role'); as error) {
+              <p class="field-error" id="role-error">{{ error }}</p>
+            }
+          </div>
+
+          <!-- City -->
+          <div class="field">
+            <label for="city">City <span class="optional-label">(optional)</span></label>
+            <select id="city" formControlName="city">
+              <option value="">Select city</option>
+              <option value="Bhatluru">Bhatluru</option>
+              <option value="Garapadu">Garapadu</option>
+              <option value="Hussainnagar">Hussainnagar</option>
+              <option value="LagadaPadu">LagadaPadu</option>
+            </select>
+          </div>
+
+        </div>
+
+        <!-- Error Message -->
+        @if (errorMessage) {
+          <p class="error-message" role="alert">{{ errorMessage }}</p>
+        }
+
+        <!-- Submit -->
+        <button type="submit" [disabled]="isSubmitting">
+          {{ isSubmitting ? 'Registering...' : 'Register Player' }}
+        </button>
+
+      </form>
+    </section>
+  </main>
+} @else {
+  <main class="thank-you-page">
+    <div class="confetti-container" aria-hidden="true">
+      @for (piece of confettiPieces; track piece.id) {
+        <span
+          class="confetti-piece"
+          [style.left.%]="piece.left"
+          [style.animation-delay]="piece.delay + 's'"
+          [style.background-color]="piece.color"
+        ></span>
+      }
+    </div>
+
+    <section class="thank-you-card" aria-labelledby="thank-you-title">
+      <img class="thankyou-logo" src="cricarena-green-logo.png" alt="CricArena" />
+
+      <div class="success-icon" role="img" aria-label="Registration successful">
+        <span aria-hidden="true">✓</span>
+      </div>
+
+      <p class="eyebrow">WELCOME TO THE TEAM</p>
+      <h1 id="thank-you-title">You're in.</h1>
+      <p class="subtitle">
+        Your registration is confirmed. Your next chapter in cricket starts here.
+      </p>
+
+      <section class="tournament-announcement" aria-labelledby="gpl-title">
+        <span class="tournament-label">THE BIG CRICKET CELEBRATION</span>
+        <h2 id="gpl-title" class="gpl-title">GARAPADU PREMIER LEAGUE</h2>
+        <div class="tournament-date">
+          <span aria-hidden="true">🏆</span>
+          <strong>JANUARY 2027</strong>
+        </div>
+      </section>
+
+      <section class="next-steps" aria-label="What happens next">
+        <p class="next-steps-title">WHAT HAPPENS NEXT</p>
+        <div class="step-list">
+          <div class="step">
+            <span class="step-number">01</span>
+            <span>We’ve received your details</span>
+          </div>
+          <div class="step">
+            <span class="step-number">02</span>
+            <span>Get ready for match day</span>
+          </div>
+          <div class="step">
+            <span class="step-number">03</span>
+            <span>We’ll see you on the field</span>
+          </div>
+        </div>
+      </section>
+
+      <p class="thank-you-footer">POWERED BY CRICARENA <span>·</span> MADE FOR THE LOVE OF CRICKET</p>
+    </section>
+  </main>
+}
