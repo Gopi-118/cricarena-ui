@@ -214,14 +214,24 @@
     <section class="thank-you-card" aria-labelledby="thank-you-title">
       <img class="thankyou-logo" src="cricarena-green-logo.png" alt="CricArena" />
 
+      <div class="registered-player">
+        <img
+          class="registered-player-avatar"
+          [src]="profileImageSrc"
+          [alt]="registeredPlayer ? registeredPlayer.name + ' profile photo' : 'Default player avatar'"
+          (error)="onProfileImageError()"
+        />
+        <h2 class="registered-player-name">{{ registeredPlayer?.name }}</h2>
+      </div>
+
       <div class="success-icon" role="img" aria-label="Registration successful">
         <span aria-hidden="true">✓</span>
       </div>
 
       <p class="eyebrow">WELCOME TO THE TEAM</p>
       <h1 id="thank-you-title">You're in.</h1>
-      <p class="subtitle">
-        Your registration is confirmed. Your next chapter in cricket starts here.
+      <p class="subtitle confirmation-message">
+        Welcome to CricArena! Your player profile has been created successfully.
       </p>
 
       <section class="tournament-announcement" aria-labelledby="gpl-title">

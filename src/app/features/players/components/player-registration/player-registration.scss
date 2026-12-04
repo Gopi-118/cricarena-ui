@@ -305,6 +305,13 @@ button:hover {
   object-fit: contain;
 }
 
+.registered-player-avatar {
+  width: 112px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
 .success-icon {
   display: grid;
   width: 62px;
@@ -333,7 +340,6 @@ button:hover {
 .thank-you-card .subtitle {
   max-width: 430px;
   margin: 12px auto 23px;
-  color: #65756f;
   font-size: 14px;
   line-height: 1.65;
 }

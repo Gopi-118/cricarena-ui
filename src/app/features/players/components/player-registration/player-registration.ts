@@ -4,6 +4,7 @@ import {
   BowlingStyle,
   Gender,
   PlayerRegistrationRequest,
+  PlayerResponse,
   Role,
 } from '../../models/PlayerRegistration';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -22,6 +23,9 @@ export class PlayerRegistration {
   isRegistered = false;
   isSubmitting = false;
   errorMessage = '';
+  registeredPlayer: PlayerResponse | null = null;
+  profileImageFailed = false;
+  readonly defaultPlayerAvatar = '/default-player-avatar.svg';
 
   genderOptions = [
     { value: Gender.MALE, label: 'Male' },
@@ -105,6 +109,15 @@ export class PlayerRegistration {
     return null;
   }
 
+  get profileImageSrc(): string {
+    const imageUrl = this.registeredPlayer?.profileImageUrl;
+    return this.profileImageFailed || !imageUrl ? this.defaultPlayerAvatar : imageUrl;
+  }
+
+  onProfileImageError(): void {
+    this.profileImageFailed = true;
+  }
+
   // Capture selected profile image
   onFileSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
@@ -151,8 +164,8 @@ export class PlayerRegistration {
   this.playerService.registerPlayer(request).subscribe({
 
     next: (response) => {
-      console.log('4. API success:', response);
-
+      this.registeredPlayer = response;
+      this.profileImageFailed = false;
       this.isRegistered = true;
       this.isSubmitting = false;
     },

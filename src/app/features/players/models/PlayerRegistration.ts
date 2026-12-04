@@ -14,7 +14,7 @@ export interface PlayerResponse {
   playerId: string;
   name: string;
   mobileNumber: string;
-  profileImageUrl: string;
+  profileImageUrl: string | null;
   gender: Gender;
   battingStyle: BattingStyle;
   bowlingStyle: BowlingStyle;
