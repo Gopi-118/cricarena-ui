@@ -1,0 +1,545 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.registration-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 40px 16px;
+  background:
+    radial-gradient(ellipse at 50% 15%, rgba(52, 211, 153, 0.22), transparent 42%),
+    linear-gradient(140deg, rgba(5, 23, 35, 0.82), rgba(7, 57, 43, 0.72)),
+    url('/raipur-cricket-stadium-background.png') center 54% / cover no-repeat;
+}
+
+.registration-card {
+  width: min(760px, calc(100vw - 32px));
+  padding: 32px clamp(22px, 6vw, 58px) 26px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.76);
+  border-radius: 30px;
+  background:
+    radial-gradient(circle at 100% 0, rgba(183, 243, 220, 0.55), transparent 32%),
+    rgba(250, 253, 251, 0.98);
+  box-shadow: 0 32px 100px rgba(0, 17, 26, 0.38);
+  animation: cardEntrance 0.65s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.card-header {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.brand-logo {
+  display: block;
+  width: 164px;
+  height: 54px;
+  margin: 0 auto 14px;
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 5px 0 9px;
+  padding: 7px 12px;
+  border: 1px solid #c9efdf;
+  border-radius: 999px;
+  background: #effbf5;
+  color: #087c58;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+}
+
+.eyebrow::before {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #18b783;
+  content: '';
+}
+
+h1 {
+  margin: 0;
+  color: #102c25;
+  font-size: clamp(29px, 5vw, 38px);
+  font-weight: 800;
+  letter-spacing: -1.3px;
+  line-height: 1.1;
+}
+
+.subtitle {
+  margin: 8px 0 0;
+  color: #65756f;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.field {
+  min-width: 0;
+}
+
+.field-full {
+  grid-column: 1 / -1;
+}
+
+.field label {
+  display: block;
+  margin: 0 0 7px;
+  color: #38564a;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.field label span {
+  color: #dc6472;
+}
+
+.field label .optional-label {
+  color: #98a89f;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid #dce9e2;
+  border-radius: 11px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.9);
+  color: #29473b;
+  font: inherit;
+  font-size: 13px;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.field input::placeholder {
+  color: #9aa8a1;
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: #24b487;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(36, 180, 135, 0.12);
+}
+
+.phone-input {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  overflow: hidden;
+  border: 1px solid #dce9e2;
+  border-radius: 11px;
+  background: #fff;
+}
+
+.phone-input:focus-within {
+  border-color: #24b487;
+  box-shadow: 0 0 0 3px rgba(36, 180, 135, 0.12);
+}
+
+.phone-input span {
+  display: grid;
+  min-width: 45px;
+  height: 100%;
+  place-items: center;
+  border-right: 1px solid #e8f0eb;
+  background: #f3faf6;
+  color: #638174;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.phone-input input {
+  height: 42px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.field.has-error label {
+  color: #b42332;
+}
+
+.field.has-error input,
+.field.has-error select,
+.phone-input.has-error {
+  border-color: #d92d3b;
+}
+
+.field.has-error input:focus,
+.field.has-error select:focus,
+.phone-input.has-error:focus-within {
+  box-shadow: 0 0 0 3px rgba(217, 45, 59, 0.12);
+}
+
+.field-error {
+  margin: 6px 0 0;
+  color: #b42332;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.error-message {
+  margin: 16px 0 0;
+  padding: 11px 13px;
+  border: 1px solid #f2b8be;
+  border-radius: 10px;
+  background: #fff2f3;
+  color: #a51d2d;
+  font-size: 12px;
+}
+
+.profile-field input[type='file'] {
+  height: 44px;
+  padding: 7px 9px;
+  color: #73877d;
+  font-size: 11px;
+}
+
+.profile-field input[type='file']::file-selector-button {
+  height: 27px;
+  margin-right: 8px;
+  border: 1px solid #cfe3d8;
+  border-radius: 7px;
+  background: #eff8f3;
+  color: #315f4c;
+  font-size: 11px;
+}
+
+.profile-field p {
+  margin: 6px 0 0;
+  color: #82988c;
+  font-size: 10px;
+}
+
+button {
+  width: 100%;
+  height: 48px;
+  margin-top: 20px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(110deg, #0d9468, #20b987);
+  box-shadow: 0 10px 24px rgba(13, 148, 104, 0.22);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+}
+
+button:hover {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+  box-shadow: 0 13px 28px rgba(13, 148, 104, 0.28);
+}
+
+.thank-you-page {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: 100vh;
+  overflow: hidden;
+  place-items: center;
+  padding: 40px 16px;
+  background:
+    radial-gradient(ellipse at 50% 15%, rgba(52, 211, 153, 0.22), transparent 42%),
+    linear-gradient(140deg, rgba(5, 23, 35, 0.82), rgba(7, 57, 43, 0.72)),
+    url('/raipur-cricket-stadium-background.png') center 54% / cover no-repeat;
+}
+
+.confetti-container {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -20px;
+  width: 6px;
+  height: 10px;
+  border-radius: 2px;
+  animation: confettiFall 5s linear infinite;
+}
+
+.thank-you-card {
+  position: relative;
+  z-index: 1;
+  width: min(680px, calc(100vw - 32px));
+  padding: 32px clamp(22px, 6vw, 58px) 24px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.76);
+  border-radius: 30px;
+  background:
+    radial-gradient(circle at 100% 0, rgba(183, 243, 220, 0.55), transparent 32%),
+    rgba(250, 253, 251, 0.98);
+  box-shadow: 0 32px 100px rgba(0, 17, 26, 0.38);
+  text-align: center;
+  animation: cardEntrance 0.65s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.thankyou-logo {
+  display: block;
+  width: 164px;
+  height: 54px;
+  margin: 0 auto 15px;
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+.success-icon {
+  display: grid;
+  width: 62px;
+  height: 62px;
+  margin: 0 auto 15px;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #0da979, #31c99a);
+  box-shadow: 0 10px 24px rgba(13, 169, 121, 0.25), 0 0 0 8px #e2f8ef;
+  animation: successPop 0.7s cubic-bezier(0.17, 0.67, 0.35, 1.25) both;
+}
+
+.success-icon span {
+  color: #fff;
+  font-size: 34px;
+  font-weight: 900;
+}
+
+.thank-you-card h1 {
+  color: #102c25;
+  font-size: clamp(38px, 7vw, 58px);
+  letter-spacing: -2.6px;
+  line-height: 1.05;
+}
+
+.thank-you-card .subtitle {
+  max-width: 430px;
+  margin: 12px auto 23px;
+  color: #65756f;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.tournament-announcement {
+  margin: 0 0 21px;
+  padding: 23px 18px 21px;
+  border: 1px solid rgba(214, 183, 91, 0.7);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 100% 0, rgba(230, 190, 94, 0.22), transparent 42%),
+    linear-gradient(135deg, #0b3427, #11533b 55%, #092e24);
+  box-shadow: 0 14px 30px rgba(13, 67, 44, 0.16), inset 0 1px rgba(255, 255, 255, 0.13);
+}
+
+.tournament-label {
+  display: block;
+  margin-bottom: 10px;
+  color: #bbdfce;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2.4px;
+}
+
+.gpl-title {
+  margin: 0 0 16px;
+  background: linear-gradient(105deg, #d6a94f, #fff1bd 40%, #d7ad59 75%, #f5df9b);
+  background-clip: text;
+  color: transparent;
+  font-size: clamp(20px, 4vw, 29px);
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.tournament-date {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 9px 16px;
+  border: 1px solid rgba(235, 211, 151, 0.44);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #f5df9b;
+  font-size: 11px;
+  letter-spacing: 1.6px;
+}
+
+.tournament-date span {
+  font-size: 16px;
+}
+
+.next-steps {
+  text-align: left;
+}
+
+.next-steps-title {
+  margin: 0 0 12px;
+  color: #86948e;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.step-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.step {
+  display: flex;
+  min-height: 72px;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 9px;
+  padding: 12px;
+  border: 1px solid #e5eee9;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.76);
+  color: #40564c;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.step-number {
+  color: #10a477;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.thank-you-footer {
+  margin: 20px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid #e6eee9;
+  color: #99a6a0;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+}
+
+.thank-you-footer span {
+  margin: 0 5px;
+  color: #21ab7c;
+}
+
+@keyframes cardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes successPop {
+  0% {
+    transform: scale(0);
+  }
+  75% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes confettiFall {
+  to {
+    opacity: 0;
+    transform: translateY(700px) rotate(720deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .registration-page {
+    align-items: start;
+    padding: 20px 12px;
+  }
+
+  .registration-card {
+    width: 100%;
+    padding: 26px 19px 21px;
+    border-radius: 24px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .field-full {
+    grid-column: auto;
+  }
+
+  .brand-logo {
+    width: 145px;
+    height: 48px;
+  }
+}
+
+@media (max-width: 560px) {
+  .thank-you-page {
+    padding: 20px 12px;
+  }
+
+  .thank-you-card {
+    padding: 26px 19px 20px;
+    border-radius: 24px;
+  }
+
+  .thankyou-logo {
+    width: 145px;
+    height: 48px;
+  }
+
+  .thank-you-card h1 {
+    letter-spacing: -1.6px;
+  }
+
+  .tournament-announcement {
+    padding: 21px 12px;
+  }
+
+  .step-list {
+    grid-template-columns: 1fr;
+  }
+
+  .step {
+    min-height: 0;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 10px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thank-you-card,
+  .success-icon,
+  .confetti-piece {
+    animation: none;
+  }
+}
