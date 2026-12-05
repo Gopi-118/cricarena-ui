@@ -150,7 +150,8 @@ body {
   transform: none;
 }
 
-.role-guidance-dialog .photo-guidance-select {
+.role-guidance-dialog .photo-guidance-select,
+.role-guidance-dialog .role-guidance-select {
   width: 100%;
   min-height: 44px;
   margin: 4px 0 0;
@@ -162,5 +163,82 @@ body {
   color: #fff;
   font: inherit;
   font-weight: 700;
+  cursor: pointer;
+}
+
+.role-guidance-dialog.welcome-dialog {
+  border-color: rgba(235, 211, 151, 0.62);
+  background:
+    linear-gradient(140deg, rgba(5, 35, 27, 0.93), rgba(7, 77, 52, 0.92)),
+    url('/raipur-cricket-stadium-background.png') center / cover no-repeat;
+  color: #f5fbf7;
+}
+
+.welcome-dialog .welcome-logo {
+  display: block;
+  width: 138px;
+  height: 46px;
+  margin: 0 auto 12px;
+  padding: 4px 8px;
+  border-radius: 10px;
+  background: #fff;
+  object-fit: contain;
+}
+
+.role-guidance-dialog.welcome-dialog .role-guidance-kicker {
+  margin: 0 0 8px;
+  color: #f1d78d;
+  text-align: center;
+}
+
+.role-guidance-dialog.welcome-dialog h2 {
+  margin: 0 18px 14px;
+  color: #fff;
+  font-size: clamp(19px, 5vw, 23px);
+  line-height: 1.3;
+  text-align: center;
+}
+
+.welcome-dialog .welcome-greeting {
+  color: #f5df9b;
+  font-size: 15px;
+  text-align: center;
+}
+
+.welcome-dialog .welcome-body {
+  margin: 11px 0;
+  color: #edf7f1;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.welcome-dialog .welcome-invitation {
+  margin: 14px 0;
+  padding: 10px 12px;
+  border: 1px solid rgba(235, 211, 151, 0.38);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #f5df9b;
+  font-size: 13px;
+  text-align: center;
+}
+
+.role-guidance-dialog.welcome-dialog .role-guidance-close {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+.role-guidance-dialog.welcome-dialog .welcome-register {
+  width: 100%;
+  min-height: 48px;
+  margin: 4px 0 0;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(110deg, #f3d37e, #f7e9b5);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+  color: #173c2c;
+  font: inherit;
+  font-weight: 800;
   cursor: pointer;
 }

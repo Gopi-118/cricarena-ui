@@ -1,14 +1,59 @@
 
 @if (!isRegistered) {
   <main class="registration-page">
+    @if (isWelcomeOpen) {
+      <div
+        class="role-guidance-backdrop"
+        (click)="closeWelcome()"
+        (keydown.escape)="closeWelcome()"
+      >
+        <section
+          class="role-guidance-dialog welcome-dialog"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="welcome-title"
+          aria-describedby="welcome-description"
+          (click)="$event.stopPropagation()"
+        >
+          <button
+            class="role-guidance-close"
+            type="button"
+            aria-label="Close welcome message"
+            autofocus
+            (click)="closeWelcome()"
+          >
+            &times;
+          </button>
+          <img class="welcome-logo" src="cricarena-green-logo.png" alt="CricArena" />
+          <p class="role-guidance-kicker">GARAPADU PREMIER LEAGUE · SEASON 8</p>
+          <h2 id="welcome-title">
+            Welcome to Garapadu Premier League – Season 8! <span aria-hidden="true">🏏</span>
+          </h2>
+          <p id="welcome-description" class="welcome-greeting">హాయ్ గారపాడు క్రికెట్ లవర్స్!</p>
+          <p class="welcome-body">
+            మన Existing Teams &amp; Captains అలాగే ఉంటారు… కానీ ఈసారి కొత్త Players, కొత్త Team
+            Combinations తో క్రికెట్ హంగామా మొదలవ్వబోతోంది!
+          </p>
+          <p class="welcome-body">
+            మీ Cricket Talent చూపించడానికి ఇదే మొదటి అడుగు!
+          </p>
+          <p class="welcome-invitation">
+            🔥 <strong>Register Now &amp; Be Part of GPL Season 8!</strong>
+          </p>
+          <button class="welcome-register" type="button" (click)="closeWelcome()">
+            Let's Register 🏏
+          </button>
+        </section>
+      </div>
+    }
+
     @if (isRoleGuidanceOpen) {
       <div
         class="role-guidance-backdrop"
-        (click)="closeRoleGuidance()"
         (keydown.escape)="closeRoleGuidance()"
       >
         <section
-          class="role-guidance-dialog"
+          class="role-guidance-dialog role-choice-dialog"
           role="dialog"
           aria-modal="true"
           aria-labelledby="role-guidance-title"
@@ -50,6 +95,14 @@
             కేవలం బ్యాటింగ్ లేదా బౌలింగ్ వచ్చేవారు All-Rounder ఎంచుకోవద్దు. రెండు విభాగాల్లోనూ
             మంచి నైపుణ్యం ఉన్నవారే ఎంచుకోండి. సరైన వివరాలు నమోదు చేయండి.
           </p>
+          <button
+            class="role-guidance-select"
+            type="button"
+            autofocus
+            (click)="closeRoleGuidance()"
+          >
+            Select role / పాత్ర ఎంచుకోండి
+          </button>
         </section>
       </div>
     }
@@ -124,6 +177,7 @@
             </label>
             <input
               id="playerName"
+              #playerNameInput
               type="text"
               formControlName="name"
               placeholder="Enter player name"
@@ -265,8 +319,12 @@
             </label>
             <select
               id="playingRole"
+              #roleSelect
               formControlName="role"
               required
+              (pointerdown)="onRoleSelectPointerDown($event)"
+              (click)="onRoleSelectClick($event)"
+              (focus)="onRoleSelectFocus()"
               [attr.aria-invalid]="hasFieldError('role')"
               [attr.aria-describedby]="hasFieldError('role') ? 'role-error' : null"
             >

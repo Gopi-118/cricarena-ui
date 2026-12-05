@@ -38,22 +38,50 @@ describe('PlayerRegistration', () => {
     expect(component).toBeTruthy();
   });
 
-  it('shows compact role guidance on first render and dismisses it with the close control', () => {
-    const dialog = fixture.nativeElement.querySelector('[role="dialog"]') as HTMLElement;
-    expect(dialog).toBeTruthy();
-    expect(dialog.textContent).toContain('గమనిక');
-    expect(dialog.textContent).toContain('NOTE');
-    expect(dialog.textContent).toContain('కేటగిరీలో');
-    expect(dialog.textContent).toContain('All-Rounder');
-    expect(dialog.querySelector('.role-guidance-continue')).toBeNull();
+  it('shows the GPL Season 8 welcome popup first and focuses the form on register', () => {
+    const dialog = fixture.nativeElement.querySelector('.welcome-dialog') as HTMLElement;
+    expect(dialog.textContent).toContain('Welcome to Garapadu Premier League – Season 8!');
+    expect(dialog.textContent).toContain('హాయ్ గారపాడు క్రికెట్ లవర్స్!');
+    expect(dialog.textContent).toContain('Register Now & Be Part of GPL Season 8!');
 
-    (dialog.querySelector('.role-guidance-close') as HTMLButtonElement).click();
+    (dialog.querySelector('.welcome-register') as HTMLButtonElement).click();
     fixture.detectChanges();
 
-    expect(fixture.nativeElement.querySelector('[role="dialog"]')).toBeNull();
+    expect(fixture.nativeElement.querySelector('.welcome-dialog')).toBeNull();
+    expect(fixture.nativeElement.querySelector('#playerName')).toBe(document.activeElement);
+  });
+
+  it('blocks the first role dropdown tap until guidance is read', () => {
+    component.closeWelcome();
+    fixture.detectChanges();
+
+    const roleSelect = fixture.nativeElement.querySelector('#playingRole') as HTMLSelectElement;
+    const pointerDown = new PointerEvent('pointerdown', { bubbles: true, cancelable: true });
+    roleSelect.dispatchEvent(pointerDown);
+    fixture.detectChanges();
+
+    expect(pointerDown.defaultPrevented).toBeTrue();
+    expect(fixture.nativeElement.querySelector('.role-choice-dialog')).toBeNull();
+
+    const click = new MouseEvent('click', { bubbles: true, cancelable: true });
+    roleSelect.dispatchEvent(click);
+    fixture.detectChanges();
+
+    const dialog = fixture.nativeElement.querySelector('.role-choice-dialog') as HTMLElement;
+    expect(click.defaultPrevented).toBeTrue();
+    expect(dialog.textContent).toContain('Batsman');
+    expect(dialog.textContent).toContain('Bowler');
+    expect(dialog.textContent).toContain('All-Rounder');
+
+    (dialog.querySelector('.role-guidance-select') as HTMLButtonElement).click();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('.role-choice-dialog')).toBeNull();
+    expect(document.activeElement?.id).toBe('playingRole');
   });
 
   it('shows Telugu photo guidance before opening the file picker', () => {
+    component.isWelcomeOpen = false;
     component.isRoleGuidanceOpen = false;
     fixture.detectChanges();
 
