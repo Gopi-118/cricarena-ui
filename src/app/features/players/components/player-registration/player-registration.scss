@@ -205,23 +205,6 @@ h1 {
   font-size: 12px;
 }
 
-.profile-field input[type='file'] {
-  height: 44px;
-  padding: 7px 9px;
-  color: #73877d;
-  font-size: 11px;
-}
-
-.profile-field input[type='file']::file-selector-button {
-  height: 27px;
-  margin-right: 8px;
-  border: 1px solid #cfe3d8;
-  border-radius: 7px;
-  background: #eff8f3;
-  color: #315f4c;
-  font-size: 11px;
-}
-
 .profile-field p {
   margin: 6px 0 0;
   color: #82988c;

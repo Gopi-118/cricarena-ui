@@ -1,6 +1,105 @@
 
 @if (!isRegistered) {
   <main class="registration-page">
+    @if (isRoleGuidanceOpen) {
+      <div
+        class="role-guidance-backdrop"
+        (click)="closeRoleGuidance()"
+        (keydown.escape)="closeRoleGuidance()"
+      >
+        <section
+          class="role-guidance-dialog"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="role-guidance-title"
+          aria-describedby="role-guidance-description"
+          (click)="$event.stopPropagation()"
+        >
+          <button
+            class="role-guidance-close"
+            type="button"
+            aria-label="సూచన మూసివేయి"
+            autofocus
+            (click)="closeRoleGuidance()"
+          >
+            &times;
+          </button>
+          <p class="role-guidance-kicker">2027 · PLAYER ROLE GUIDE</p>
+          <h2 id="role-guidance-title">
+            గమనిక <span class="role-guidance-title-language">/ NOTE</span>
+            <span aria-hidden="true">🏏</span>
+          </h2>
+          <p id="role-guidance-description">
+            మీకు ఏ కేటగిరీలో ఎక్కువ నైపుణ్యం ఉందో ఆ కేటగిరీని ఎంచుకోండి.
+          </p>
+          <ul class="role-guidance-options">
+            <li>
+              <strong>Batsman</strong>
+              <span>బ్యాటింగ్ మాత్రమే వచ్చేవారు</span>
+            </li>
+            <li>
+              <strong>Bowler</strong>
+              <span>బౌలింగ్ మాత్రమే వచ్చేవారు</span>
+            </li>
+            <li>
+              <strong>All-Rounder</strong>
+              <span>బ్యాటింగ్, బౌలింగ్ రెండింటిలోనూ మంచి నైపుణ్యం ఉన్నవారు</span>
+            </li>
+          </ul>
+          <p class="role-guidance-warning">
+            కేవలం బ్యాటింగ్ లేదా బౌలింగ్ వచ్చేవారు All-Rounder ఎంచుకోవద్దు. రెండు విభాగాల్లోనూ
+            మంచి నైపుణ్యం ఉన్నవారే ఎంచుకోండి. సరైన వివరాలు నమోదు చేయండి.
+          </p>
+        </section>
+      </div>
+    }
+
+    @if (isPhotoGuidanceOpen) {
+      <div
+        class="role-guidance-backdrop"
+        (click)="closePhotoGuidance()"
+        (keydown.escape)="closePhotoGuidance()"
+      >
+        <section
+          class="role-guidance-dialog photo-guidance-dialog"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="photo-guidance-title"
+          aria-describedby="photo-guidance-description"
+          (click)="$event.stopPropagation()"
+        >
+          <button
+            class="role-guidance-close"
+            type="button"
+            aria-label="ఫోటో సూచన మూసివేయి"
+            (click)="closePhotoGuidance()"
+          >
+            &times;
+          </button>
+          <p class="role-guidance-kicker">వేలం ఫోటో · 2027</p>
+          <h2 id="photo-guidance-title">📸 ఫోటో అప్‌లోడ్ చేయడానికి ముఖ్య సూచన!</h2>
+          <div id="photo-guidance-description">
+            <p>
+              మీరు అప్‌లోడ్ చేసే ఫోటో వేలం (Auction) సమయంలో ప్రదర్శించబడుతుంది.
+            </p>
+            <p class="role-guidance-warning">
+              కాబట్టి మీ ఒక్కరి ఫోటో మాత్రమే అప్‌లోడ్ చేయండి. ఇతర వ్యక్తులు లేదా వస్తువులు ఫోటోలో
+              ఉండకూడదు.
+            </p>
+            <p>మీ ముఖం స్పష్టంగా కనిపించే మంచి ఫోటోను ఎంచుకోండి.</p>
+          </div>
+          <button
+            class="photo-guidance-select"
+            type="button"
+            autofocus
+            (click)="openProfileImagePicker()"
+          >
+            ఫోటో ఎంచుకోండి
+          </button>
+        </section>
+      </div>
+    }
+
     <section class="registration-card" aria-labelledby="registration-title">
 
       <header class="card-header">
@@ -89,14 +188,26 @@
 
           <!-- Profile Image -->
           <div class="field field-full profile-field">
-            <label for="profileImage">Profile image <span class="optional-label">(optional)</span></label>
+            <label>Profile image <span class="optional-label">(optional)</span></label>
             <input
+              #profileImageInput
               id="profileImage"
+              hidden
               type="file"
               accept="image/*"
               (change)="onFileSelected($event)"
             />
-            <p>Choose an image to upload.</p>
+            <button
+              class="profile-upload-trigger"
+              type="button"
+              aria-describedby="profileImageHelp"
+              (click)="openPhotoGuidance()"
+            >
+              ఫోటోను అప్‌లోడ్ చేయండి
+            </button>
+            <p id="profileImageHelp">
+              {{ selectedImage?.name || 'మీ అసలైన ఫోటోను ఎంచుకోండి.' }}
+            </p>
           </div>
 
           <!-- Batting Style -->
@@ -179,7 +290,7 @@
               <option value="Bhatluru">Bhatluru</option>
               <option value="Garapadu">Garapadu</option>
               <option value="Hussainnagar">Hussainnagar</option>
-              <option value="LagadaPadu">LagadaPadu</option>
+              <option value="LagadaPadu">Lagadapadu</option>
             </select>
           </div>
 
@@ -228,7 +339,7 @@
         <span aria-hidden="true">✓</span>
       </div>
 
-      <p class="eyebrow">WELCOME TO THE TEAM</p>
+      <p class="eyebrow">WELCOME TO THE TOURNAMENT</p>
       <h1 id="thank-you-title">You're in.</h1>
       <p class="subtitle confirmation-message">
         Welcome to CricArena! Your player profile has been created successfully.
@@ -252,7 +363,7 @@
           </div>
           <div class="step">
             <span class="step-number">02</span>
-            <span>Get ready for match day</span>
+            <span>Get ready for the auction</span>
           </div>
           <div class="step">
             <span class="step-number">03</span>

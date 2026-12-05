@@ -38,6 +38,44 @@ describe('PlayerRegistration', () => {
     expect(component).toBeTruthy();
   });
 
+  it('shows compact role guidance on first render and dismisses it with the close control', () => {
+    const dialog = fixture.nativeElement.querySelector('[role="dialog"]') as HTMLElement;
+    expect(dialog).toBeTruthy();
+    expect(dialog.textContent).toContain('గమనిక');
+    expect(dialog.textContent).toContain('NOTE');
+    expect(dialog.textContent).toContain('కేటగిరీలో');
+    expect(dialog.textContent).toContain('All-Rounder');
+    expect(dialog.querySelector('.role-guidance-continue')).toBeNull();
+
+    (dialog.querySelector('.role-guidance-close') as HTMLButtonElement).click();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('[role="dialog"]')).toBeNull();
+  });
+
+  it('shows Telugu photo guidance before opening the file picker', () => {
+    component.isRoleGuidanceOpen = false;
+    fixture.detectChanges();
+
+    const fileInput = fixture.nativeElement.querySelector('#profileImage') as HTMLInputElement;
+    spyOn(fileInput, 'click');
+    (fixture.nativeElement.querySelector('.profile-upload-trigger') as HTMLButtonElement).click();
+    fixture.detectChanges();
+
+    const dialog = fixture.nativeElement.querySelector('.photo-guidance-dialog') as HTMLElement;
+    expect(dialog.textContent).toContain('వేలం');
+    expect(dialog.textContent).toContain('ఒక్కరి ఫోటో మాత్రమే');
+    expect(dialog.textContent).toContain('ఇతర వ్యక్తులు లేదా వస్తువులు');
+    expect(dialog.textContent).toContain('ముఖం స్పష్టంగా కనిపించే');
+    expect(fileInput.click).not.toHaveBeenCalled();
+
+    (dialog.querySelector('.photo-guidance-select') as HTMLButtonElement).click();
+    fixture.detectChanges();
+
+    expect(fileInput.click).toHaveBeenCalled();
+    expect(fixture.nativeElement.querySelector('.photo-guidance-dialog')).toBeNull();
+  });
+
   it('shows required-field errors after an invalid submit', () => {
     component.onSubmit();
     fixture.detectChanges();
