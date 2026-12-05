@@ -136,6 +136,14 @@
               మీరు అప్‌లోడ్ చేసే ఫోటో వేలం (Auction) సమయంలో ప్రదర్శించబడుతుంది.
             </p>
             <p class="role-guidance-warning">
+              Photo must be smaller than 5 MB. ఫోటో పరిమాణం 5 MB కంటే తక్కువగా ఉండాలి.
+            </p>
+            @if (isPhotoTooLarge) {
+              <p class="role-guidance-warning">
+                The selected photo is too large. Please choose a smaller photo.
+              </p>
+            }
+            <p class="role-guidance-warning">
               కాబట్టి మీ ఒక్కరి ఫోటో మాత్రమే అప్‌లోడ్ చేయండి. ఇతర వ్యక్తులు లేదా వస్తువులు ఫోటోలో
               ఉండకూడదు.
             </p>
@@ -147,7 +155,7 @@
             autofocus
             (click)="openProfileImagePicker()"
           >
-            ఫోటో ఎంచుకోండి
+            {{ isPhotoTooLarge ? 'మరొక ఫోటో ఎంచుకోండి' : 'ఫోటో ఎంచుకోండి' }}
           </button>
         </section>
       </div>
@@ -241,20 +249,27 @@
           </div>
 
           <!-- Profile Image -->
-          <div class="field field-full profile-field">
-            <label>Profile image <span class="optional-label">(optional)</span></label>
+          <div
+            class="field field-full profile-field"
+            [class.has-error]="profileImageErrorMessage"
+          >
+            <label for="profileImage">
+              Profile image <span class="required-indicator" aria-hidden="true">*</span>
+            </label>
             <input
               #profileImageInput
               id="profileImage"
               hidden
               type="file"
               accept="image/*"
+              required
               (change)="onFileSelected($event)"
             />
             <button
               class="profile-upload-trigger"
               type="button"
-              aria-describedby="profileImageHelp"
+              [attr.aria-invalid]="!!profileImageErrorMessage"
+              [attr.aria-describedby]="profileImageErrorMessage ? 'profileImageHelp profileImage-error' : 'profileImageHelp'"
               (click)="openPhotoGuidance()"
             >
               ఫోటోను అప్‌లోడ్ చేయండి
@@ -262,6 +277,9 @@
             <p id="profileImageHelp">
               {{ selectedImage?.name || 'మీ అసలైన ఫోటోను ఎంచుకోండి.' }}
             </p>
+            @if (profileImageErrorMessage; as error) {
+              <p class="field-error" id="profileImage-error">{{ error }}</p>
+            }
           </div>
 
           <!-- Batting Style -->

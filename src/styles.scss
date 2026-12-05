@@ -150,6 +150,15 @@ body {
   transform: none;
 }
 
+.profile-field.has-error .profile-upload-trigger {
+  border-color: #d92d3b;
+}
+
+.profile-field .field-error {
+  color: #b42332;
+  font-size: 11px;
+}
+
 .role-guidance-dialog .photo-guidance-select,
 .role-guidance-dialog .role-guidance-select {
   width: 100%;

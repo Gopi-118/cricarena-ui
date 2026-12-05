@@ -108,14 +108,55 @@ describe('PlayerRegistration', () => {
     component.onSubmit();
     fixture.detectChanges();
 
-    expect(fixture.nativeElement.querySelectorAll('.field-error').length).toBe(6);
+    expect(fixture.nativeElement.querySelectorAll('.field-error').length).toBe(7);
     expect(fixture.nativeElement.querySelector('#name-error').textContent).toContain(
       'Player name is required.',
     );
     expect(fixture.nativeElement.querySelector('#mobile-error').textContent).toContain(
       'Mobile number is required.',
     );
+    expect(fixture.nativeElement.querySelector('#profileImage-error').textContent).toContain(
+      'profile photo is required',
+    );
+    expect(registerPlayerSpy).not.toHaveBeenCalled();
     expect(fixture.nativeElement.querySelector('.field.has-error')).toBeTruthy();
+  });
+
+  it('rejects photos that are 5 MB or larger and opens the size guidance popup', () => {
+    component.closeWelcome();
+    component.isRoleGuidanceOpen = false;
+    fixture.detectChanges();
+
+    const fileInput = fixture.nativeElement.querySelector('#profileImage') as HTMLInputElement;
+    const oversizedPhoto = new File(
+      [new Uint8Array(5 * 1024 * 1024)],
+      'large.jpg',
+      { type: 'image/jpeg' },
+    );
+    Object.defineProperty(fileInput, 'files', { configurable: true, value: [oversizedPhoto] });
+    fileInput.dispatchEvent(new Event('change'));
+    fixture.detectChanges();
+
+    expect(component.selectedImage).toBeNull();
+    expect(fixture.nativeElement.querySelector('.photo-guidance-dialog').textContent).toContain(
+      'Photo must be smaller than 5 MB.',
+    );
+    expect(fixture.nativeElement.querySelector('#profileImage-error').textContent).toContain(
+      'smaller than 5 MB',
+    );
+
+    component.closePhotoGuidance();
+    const validPhoto = new File(
+      [new Uint8Array(5 * 1024 * 1024 - 1)],
+      'small.jpg',
+      { type: 'image/jpeg' },
+    );
+    Object.defineProperty(fileInput, 'files', { configurable: true, value: [validPhoto] });
+    fileInput.dispatchEvent(new Event('change'));
+    fixture.detectChanges();
+
+    expect(component.selectedImage).toBe(validPhoto);
+    expect(component.profileImageErrorMessage).toBeNull();
   });
 
   it('shows a format-specific mobile number error', () => {
@@ -162,6 +203,7 @@ describe('PlayerRegistration', () => {
       role: player.role,
       city: player.city,
     });
+    component.selectedImage = new File(['photo'], 'player.jpg', { type: 'image/jpeg' });
 
     component.onSubmit();
     fixture.detectChanges();
