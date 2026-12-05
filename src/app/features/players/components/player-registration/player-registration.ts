@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, ElementRef, inject, ViewChild } from '@angular/core';
 import {
   BattingStyle,
   BowlingStyle,
@@ -19,10 +19,13 @@ import { Player } from '../../player';
 export class PlayerRegistration {
   private fb = inject(FormBuilder);
   private playerService = inject(Player);
+  @ViewChild('profileImageInput') private profileImageInput!: ElementRef<HTMLInputElement>;
 
   isRegistered = false;
   isSubmitting = false;
   errorMessage = '';
+  isRoleGuidanceOpen = true;
+  isPhotoGuidanceOpen = false;
   registeredPlayer: PlayerResponse | null = null;
   profileImageFailed = false;
   readonly defaultPlayerAvatar = '/default-player-avatar.svg';
@@ -116,6 +119,23 @@ export class PlayerRegistration {
 
   onProfileImageError(): void {
     this.profileImageFailed = true;
+  }
+
+  closeRoleGuidance(): void {
+    this.isRoleGuidanceOpen = false;
+  }
+
+  openPhotoGuidance(): void {
+    this.isPhotoGuidanceOpen = true;
+  }
+
+  closePhotoGuidance(): void {
+    this.isPhotoGuidanceOpen = false;
+  }
+
+  openProfileImagePicker(): void {
+    this.closePhotoGuidance();
+    this.profileImageInput.nativeElement.click();
   }
 
   // Capture selected profile image
