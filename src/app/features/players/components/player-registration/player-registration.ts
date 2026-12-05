@@ -19,13 +19,17 @@ import { Player } from '../../player';
 export class PlayerRegistration {
   private fb = inject(FormBuilder);
   private playerService = inject(Player);
+  @ViewChild('playerNameInput') private playerNameInput!: ElementRef<HTMLInputElement>;
   @ViewChild('profileImageInput') private profileImageInput!: ElementRef<HTMLInputElement>;
+  @ViewChild('roleSelect') private roleSelect?: ElementRef<HTMLSelectElement>;
 
   isRegistered = false;
   isSubmitting = false;
   errorMessage = '';
-  isRoleGuidanceOpen = true;
+  isWelcomeOpen = true;
+  isRoleGuidanceOpen = false;
   isPhotoGuidanceOpen = false;
+  private hasSeenRoleGuidance = false;
   registeredPlayer: PlayerResponse | null = null;
   profileImageFailed = false;
   readonly defaultPlayerAvatar = '/default-player-avatar.svg';
@@ -123,6 +127,38 @@ export class PlayerRegistration {
 
   closeRoleGuidance(): void {
     this.isRoleGuidanceOpen = false;
+    this.roleSelect?.nativeElement.focus();
+  }
+
+  closeWelcome(): void {
+    this.isWelcomeOpen = false;
+    this.playerNameInput.nativeElement.focus();
+  }
+
+  onRoleSelectFocus(): void {
+    this.showRoleGuidanceOnce();
+  }
+
+  onRoleSelectPointerDown(event: PointerEvent): void {
+    if (!this.hasSeenRoleGuidance) {
+      event.preventDefault();
+    }
+  }
+
+  onRoleSelectClick(event: MouseEvent): void {
+    if (!this.hasSeenRoleGuidance) {
+      event.preventDefault();
+      this.showRoleGuidanceOnce();
+    } else if (this.isRoleGuidanceOpen) {
+      event.preventDefault();
+    }
+  }
+
+  private showRoleGuidanceOnce(): void {
+    if (!this.hasSeenRoleGuidance) {
+      this.hasSeenRoleGuidance = true;
+      this.isRoleGuidanceOpen = true;
+    }
   }
 
   openPhotoGuidance(): void {
