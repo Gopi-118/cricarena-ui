@@ -29,10 +29,13 @@ export class PlayerRegistration {
   isWelcomeOpen = true;
   isRoleGuidanceOpen = false;
   isPhotoGuidanceOpen = false;
+  profileImageTouched = false;
+  isPhotoTooLarge = false;
   private hasSeenRoleGuidance = false;
   registeredPlayer: PlayerResponse | null = null;
   profileImageFailed = false;
   readonly defaultPlayerAvatar = '/default-player-avatar.svg';
+  private readonly maxProfileImageSize = 5 * 1024 * 1024;
 
   genderOptions = [
     { value: Gender.MALE, label: 'Male' },
@@ -56,6 +59,16 @@ export class PlayerRegistration {
   ];
 
   selectedImage: File | null = null;
+
+  get profileImageErrorMessage(): string | null {
+    if (!this.profileImageTouched || this.selectedImage) {
+      return null;
+    }
+
+    return this.isPhotoTooLarge
+      ? 'Photo must be smaller than 5 MB. Please choose another photo.'
+      : 'A profile photo is required.';
+  }
 
   // Reactive form
   playerForm = this.fb.group({
@@ -179,7 +192,19 @@ export class PlayerRegistration {
     const input = event.target as HTMLInputElement;
 
     if (input.files && input.files.length > 0) {
-      this.selectedImage = input.files[0];
+      this.profileImageTouched = true;
+      const file = input.files[0];
+
+      if (file.size >= this.maxProfileImageSize) {
+        this.selectedImage = null;
+        this.isPhotoTooLarge = true;
+        input.value = '';
+        this.isPhotoGuidanceOpen = true;
+        return;
+      }
+
+      this.selectedImage = file;
+      this.isPhotoTooLarge = false;
     }
   }
 
@@ -188,9 +213,10 @@ export class PlayerRegistration {
 
   console.log('1. Register button clicked');
 
-  if (this.playerForm.invalid) {
+  if (this.playerForm.invalid || !this.selectedImage) {
     console.log('2. Form validation failed', this.playerForm.value);
     this.playerForm.markAllAsTouched();
+    this.profileImageTouched = true;
     return;
   }
 
