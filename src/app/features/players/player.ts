@@ -9,7 +9,7 @@ import { Observable } from 'rxjs';
 export class Player {
   private http = inject(HttpClient);
 
-  private apiUrl = 'http://32.237.81.43:8080/api/v1/players/register';
+  private apiUrl = 'https://32.237.81.43/api/v1/players/register';
 
   registerPlayer(request: PlayerRegistrationRequest): Observable<PlayerResponse> {
     const formData = new FormData();
